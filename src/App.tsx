@@ -6,7 +6,7 @@ import Dropzone from '@/components/Dropzone';
 import OutputSettings from '@/components/OutputSettings';
 import ResultsList from '@/components/ResultsList';
 import SeoArticle from '@/components/SeoArticle';
-import AdSlot from '@/components/AdSlot';
+import { AdBanner } from '@/components/AdBanner';
 import Modal from '@/components/Modal';
 import LegalContent from '@/components/LegalContent';
 import {
@@ -74,14 +74,11 @@ export default function App() {
     let cancelled = false;
 
     async function run() {
-      // Find the next pending item inside the loop so we keep current state.
-      // We use a functional updater pattern via a local snapshot.
       let snapshot = queue;
       while (!cancelled) {
         const next = snapshot.find((q) => q.status === 'pending');
         if (!next) break;
 
-        // Mark as processing
         setQueue((q) =>
           q.map((it) =>
             it.id === next.id ? { ...it, status: 'processing' } : it
@@ -115,9 +112,7 @@ export default function App() {
           );
         }
 
-        // Yield briefly to the main thread so the UI stays responsive.
         await yieldToMain();
-        // Re-read latest queue state for the next iteration.
         snapshot = await new Promise<typeof queue>((resolve) => {
           setQueue((q) => {
             resolve(q);
@@ -212,25 +207,23 @@ export default function App() {
 
         <ResultsList queue={queue} results={results} onClear={clearAll} />
 
-        {/* PASTE IN-CONTENT AD CODE HERE - 728x90 */}
-        <div className="mt-8">
-          <AdSlot
-            label="In-Content Banner"
+        {/* IN-CONTENT AD - 728x90 */}
+        <div className="mt-8 hidden md:block">
+          <AdBanner
+            adKey="8efea2efe53aa782faf447203f7692f1"
             width={728}
             height={90}
-            variant="leaderboard"
           />
         </div>
 
         <SeoArticle />
 
-        {/* PASTE BOTTOM/SIDEBAR AD CODE HERE - 300x250 */}
+        {/* BOTTOM AD - 300x250 */}
         <div className="mt-8">
-          <AdSlot
-            label="Bottom Banner"
+          <AdBanner
+            adKey="9b9b1f6b3783b54322ced33b69904d10"
             width={300}
             height={250}
-            variant="rectangle"
           />
         </div>
       </main>
