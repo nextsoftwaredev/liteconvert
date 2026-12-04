@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import AdSlot from './AdSlot';
+import { AdBanner } from './AdBanner';
 import Logo from './Logo';
 
 export type LegalPage = 'about' | 'privacy' | 'terms' | 'contact';
@@ -66,13 +66,12 @@ export default function Header({ onOpenLegal }: HeaderProps) {
         )}
       </div>
 
-      {/* PASTE HEADER AD CODE HERE - 728x90 */}
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 pb-3 pt-2">
-        <AdSlot
-          label="Header Banner"
+      {/* HEADER AD - 728x90 */}
+      <div className="hidden md:block mx-auto max-w-6xl px-4 sm:px-6 pb-3 pt-2">
+        <AdBanner
+          adKey="8efea2efe53aa782faf447203f7692f1"
           width={728}
           height={90}
-          variant="leaderboard"
         />
       </div>
     </header>
